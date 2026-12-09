@@ -8,10 +8,10 @@ import io.temporal.client.WorkflowClient;
 import io.temporal.internal.client.WorkflowClientHelper;
 import it.gov.pagopa.analytics.process.dto.generated.WorkflowCreatedDTO;
 import it.gov.pagopa.analytics.process.exception.NotRetryableActivityException;
-import it.gov.pagopa.analytics.process.service.CommandExecutor;
 import it.gov.pagopa.analytics.process.wf.analyticsdata.AnalyticsDataProcessScheduler;
-import it.gov.pagopa.analytics.process.wf.analyticsdata.AnalyticsDataProcessWFClient;
-import it.gov.pagopa.analytics.process.wf.analyticsdata.activity.AnalyticsDataProcessingActivity;
+import it.gov.pagopa.analytics.process.wf.dummy.DummyWFClient;
+import it.gov.pagopa.analytics.process.wf.dummy.activity.DummyActivity;
+import it.gov.pagopa.analytics.process.wf.dummy.service.DummyService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -31,10 +31,10 @@ import static org.mockito.Mockito.*;
 @TestPropertySource(properties = {
   "spring.temporal.test-server.enabled: true",
 
-  "workflow.analytics-data-process.retry-maximum-attempts: 3",
-  "workflow.analytics-data-process.retry-initial-interval-in-millis: 100",
-  "workflow.analytics-data-process.retry-backoff-coefficient: 1",
-  "workflow.analytics-data-process.start-to-close-timeout-in-seconds: 100"
+  "workflow.dummy.retry-maximum-attempts: 3",
+  "workflow.dummy.retry-initial-interval-in-millis: 100",
+  "workflow.dummy.retry-backoff-coefficient: 1",
+  "workflow.dummy.start-to-close-timeout-in-seconds: 100"
 })
 class TemporalSpringBootIntegrationTest {
 
@@ -55,55 +55,56 @@ class TemporalSpringBootIntegrationTest {
   @MockitoBean
   private AnalyticsDataProcessScheduler analyticsDataProcessSchedulerMock;
 
+
   @MockitoSpyBean
-  private AnalyticsDataProcessingActivity activitySpy;
+  private DummyActivity dummyActivitySpy;
+  // Using real UpdateIngestionFlowStatusActivityImpl which depends on the following
   @MockitoBean
-  private CommandExecutor commandExecutor;
+  private DummyService dummyServiceMock;
 
   @Autowired
-  private AnalyticsDataProcessWFClient workflowClient;
+  private DummyWFClient workflowClient;
 
   @AfterEach
   void verifyNoMoreInteractions(){
     Mockito.verifyNoMoreInteractions(
-      commandExecutor,
-      activitySpy
+      dummyServiceMock,
+      dummyActivitySpy
     );
   }
 
   @Test
   void givenSuccessfulUseCaseWhenExecuteWfThenInvokeAllActivities() {
-    when(commandExecutor.executeCommandActivity(any(String[].class))).thenReturn(0);
-    WorkflowCreatedDTO wfExec = workflowClient.processAnalyticsData();
+    WorkflowCreatedDTO wfExec = workflowClient.execute();
 
     waitUntilWfCompletion(wfExec);
 
-    verify(activitySpy).executeAnalyticsDataProcessingActivity();
-    verify(commandExecutor).executeCommandActivity(any(String[].class));
+    verify(dummyActivitySpy).executeDummyActivity();
+    verify(dummyServiceMock).doSomething();
   }
 
   @Test
   void givenNotRetryableExceptionExtensionWhenExecuteWfThenStopExecutionWithoutRetries() {
-    when(commandExecutor.executeCommandActivity(any(String[].class)))
+    when(dummyServiceMock.doSomething())
       .thenThrow(new NotRetryableActivityException("extension"){});
 
-    WorkflowCreatedDTO wfExec = workflowClient.processAnalyticsData();
+    WorkflowCreatedDTO wfExec = workflowClient.execute();
     waitUntilWfFailed(wfExec);
 
-    verify(activitySpy).executeAnalyticsDataProcessingActivity();
-    verify(commandExecutor).executeCommandActivity(any(String[].class));
+    verify(dummyActivitySpy).executeDummyActivity();
+    verify(dummyServiceMock).doSomething();
   }
 
   @Test
-  void givenRetryableExceptionWhenExecuteWfThenRetryActivityUntilMax() {
-    when(commandExecutor.executeCommandActivity(any(String[].class)))
+  void givenRetryableExceptionWhenExecuteWfThenRetrieActivityUntilMax() {
+    when(dummyServiceMock.doSomething())
       .thenThrow(new RuntimeException("RetryableActivityException"));
 
-    WorkflowCreatedDTO wfExec = workflowClient.processAnalyticsData();
+    WorkflowCreatedDTO wfExec = workflowClient.execute();
     waitUntilWfFailed(wfExec);
 
-    verify(activitySpy, times(3)).executeAnalyticsDataProcessingActivity();
-    verify(commandExecutor, times(3)).executeCommandActivity(any(String[].class));
+    verify(dummyActivitySpy, times(3)).executeDummyActivity();
+    verify(dummyServiceMock, times(3)).doSomething();
   }
 
   // PRIVATE METHODS
