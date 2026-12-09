@@ -13,7 +13,7 @@ import it.gov.pagopa.analytics.process.exception.custom.WorkflowInternalErrorExc
 import it.gov.pagopa.analytics.process.exception.custom.WorkflowNotFoundException;
 import it.gov.pagopa.analytics.process.mapper.WorkflowStatusDTOMapper;
 import it.gov.pagopa.analytics.process.utils.TaskQueueConstants;
-import it.gov.pagopa.analytics.process.wf.assessments.wf.AnalyticsDataProcessWF;
+import it.gov.pagopa.analytics.process.wf.analyticsdata.wf.AnalyticsDataProcessWF;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;

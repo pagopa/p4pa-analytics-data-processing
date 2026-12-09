@@ -2,7 +2,7 @@ package it.gov.pagopa.analytics.process;
 
 import io.temporal.client.WorkflowClient;
 import io.temporal.client.schedules.ScheduleClient;
-import it.gov.pagopa.analytics.process.wf.assessments.AnalyticsDataProcessScheduler;
+import it.gov.pagopa.analytics.process.wf.analyticsdata.AnalyticsDataProcessScheduler;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;

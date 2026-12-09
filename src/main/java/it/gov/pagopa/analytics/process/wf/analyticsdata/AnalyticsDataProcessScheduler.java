@@ -1,16 +1,14 @@
-package it.gov.pagopa.analytics.process.wf.assessments;
+package it.gov.pagopa.analytics.process.wf.analyticsdata;
 
 import io.temporal.client.schedules.ScheduleHandle;
 import it.gov.pagopa.analytics.process.enums.ScheduleEnum;
 import it.gov.pagopa.analytics.process.service.temporal.WorkflowScheduleService;
 import it.gov.pagopa.analytics.process.utils.TaskQueueConstants;
-import it.gov.pagopa.analytics.process.wf.assessments.wf.AnalyticsDataProcessWF;
+import it.gov.pagopa.analytics.process.wf.analyticsdata.wf.AnalyticsDataProcessWF;
 import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-@Slf4j
 @Component
 @Getter
 public class AnalyticsDataProcessScheduler {
