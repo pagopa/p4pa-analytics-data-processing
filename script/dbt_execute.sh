@@ -21,6 +21,8 @@ if [ -n "${DBT_GIT_EXTERNAL_REPO}" ]; then
   echo "DBT_GIT_EXTERNAL_REPO is set. Enabling enterprise models ..."
   echo "Repository URL: https://${DBT_GIT_EXTERNAL_REPO}"
 
+  TARGET_REVISION="P4ADEV-5355-dbt-send-raw-to-stg"
+
   if [ -z "${DBT_GIT_USER_NAME}" ] || [ -z "${DBT_ENV_SECRET_GIT_CREDENTIAL}" ] || [ -z "${DBT_GIT_EXTERNAL_REPO_REVISION}" ]; then
     echo "ERROR: Git credentials or revision (DBT_GIT_USER_NAME, DBT_ENV_SECRET_GIT_CREDENTIAL, DBT_GIT_EXTERNAL_REPO_REVISION) are not set or empty."
     exit 1
@@ -29,13 +31,13 @@ if [ -n "${DBT_GIT_EXTERNAL_REPO}" ]; then
   ENTERPRISE_REPO_DIR="${DBT_WORKSPACE}/$(basename "${DBT_GIT_EXTERNAL_REPO}" .git)"
   REPO_URL="https://${DBT_GIT_USER_NAME}:${DBT_ENV_SECRET_GIT_CREDENTIAL}@${DBT_GIT_EXTERNAL_REPO}"
 
-  echo "Cloning enterprise repository (revision: ${DBT_GIT_EXTERNAL_REPO_REVISION})..."
+  echo "Cloning enterprise repository (revision: ${TARGET_REVISION})..."
   rm -rf "${ENTERPRISE_REPO_DIR}"
-  git clone -q -b "${DBT_GIT_EXTERNAL_REPO_REVISION}" "${REPO_URL}" "${ENTERPRISE_REPO_DIR}"
+  git clone -q -b "${TARGET_REVISION}" "${REPO_URL}" "${ENTERPRISE_REPO_DIR}"
   echo "Checked out branch $(git -C "${ENTERPRISE_REPO_DIR}" rev-parse --abbrev-ref HEAD), commit $(git -C "${ENTERPRISE_REPO_DIR}" rev-parse HEAD)"
 
   echo "" >> "${DBT_WORKSPACE}/packages.yml"
-  
+
   for d in "${ENTERPRISE_REPO_DIR}"/*/; do
     if [ -d "$d" ]; then
       DIR_PATH=$(echo "$d" | sed 's:/*$::')
