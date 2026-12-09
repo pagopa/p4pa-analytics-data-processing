@@ -8,7 +8,8 @@ import it.gov.pagopa.analytics.process.dto.generated.RecentScheduleExecutionInfo
 import it.gov.pagopa.analytics.process.dto.generated.ScheduleInfoDTO;
 import it.gov.pagopa.analytics.process.dto.generated.WorkflowStatusDTO;
 import it.gov.pagopa.analytics.process.mapper.ScheduleInfoDTOMapper;
-import it.gov.pagopa.analytics.process.wf.dummy.wf.DummyWF;
+import it.gov.pagopa.analytics.process.utils.TaskQueueConstants;
+import it.gov.pagopa.analytics.process.wf.analyticsdata.wf.AnalyticsDataProcessWF;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -57,8 +58,8 @@ class WorkflowScheduleServiceImplTest {
   @Test
   void givenNewScheduleWhenScheduleThenCreateIt() {
     // Given
-    Class<?> workflowInterface = DummyWF.class;
-    String taskQueue = "DUMMYTASKQUEUE";
+    Class<?> workflowInterface = AnalyticsDataProcessWF.class;
+    String taskQueue = TaskQueueConstants.TASK_QUEUE_DATA_PROCESSING;
     ScheduleEnum scheduleId = SCHEDULE_ID;
     String cronExpression = "0/5 * * * *";
     ScheduleHandle previousHandle = Mockito.mock(ScheduleHandle.class);
@@ -103,8 +104,8 @@ class WorkflowScheduleServiceImplTest {
   @Test
   void givenAlreadyExistentScheduleWhenScheduleThenReturnIt() {
     // Given
-    Class<?> workflowInterface = DummyWF.class;
-    String taskQueue = "DUMMYTASKQUEUE";
+    Class<?> workflowInterface = AnalyticsDataProcessWF.class;
+    String taskQueue = TaskQueueConstants.TASK_QUEUE_DATA_PROCESSING;
     ScheduleEnum scheduleId = SCHEDULE_ID;
     String cronExpression = "0/5 * * * *";
     ScheduleHandle previousHandle = Mockito.mock(ScheduleHandle.class, Mockito.RETURNS_DEEP_STUBS);
@@ -124,8 +125,8 @@ class WorkflowScheduleServiceImplTest {
   @Test
   void givenAlreadyExistentScheduleWithDifferentScheduleWhenScheduleThenReturnIt() {
     // Given
-    Class<?> workflowInterface = DummyWF.class;
-    String taskQueue = "DUMMYTASKQUEUE";
+    Class<?> workflowInterface = AnalyticsDataProcessWF.class;
+    String taskQueue = TaskQueueConstants.TASK_QUEUE_DATA_PROCESSING;
     ScheduleEnum scheduleId = SCHEDULE_ID;
     String cronExpression = "0/5 * * * *";
     ScheduleHandle previousHandle = Mockito.mock(ScheduleHandle.class, Mockito.RETURNS_DEEP_STUBS);
