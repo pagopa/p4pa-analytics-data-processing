@@ -23,9 +23,8 @@ public class AnalyticsDataProcessingActivityImpl implements AnalyticsDataProcess
   @Override
   public String executeAnalyticsDataProcessingActivity() {
     log.info("Executing AnalyticsDataProcessing activity");
-//    String[] dbtCommand = new String[]{"/app/script/dbt_execute.sh"}; // TODO: uncomment after test
-//    Integer exitStatus = commandExecutor.executeCommandActivity(dbtCommand); // TODO: uncomment after test
-    Integer exitStatus = 1; // TODO: remove after test
+    String[] dbtCommand = new String[]{"/app/script/dbt_execute.sh"};
+    Integer exitStatus = commandExecutor.executeCommandActivity(dbtCommand);
     if (!Objects.equals(0, exitStatus)) {
       throw new NotRetryableActivityException("Command failed with exitStatus: " + exitStatus);
     }
