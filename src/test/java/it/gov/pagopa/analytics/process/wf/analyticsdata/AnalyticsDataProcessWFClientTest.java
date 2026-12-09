@@ -1,12 +1,12 @@
-package it.gov.pagopa.analytics.process.wf.assessments;
+package it.gov.pagopa.analytics.process.wf.analyticsdata;
 
 import it.gov.pagopa.analytics.process.dto.generated.WorkflowCreatedDTO;
 import it.gov.pagopa.analytics.process.service.temporal.WorkflowClientService;
 import it.gov.pagopa.analytics.process.service.temporal.WorkflowService;
 import it.gov.pagopa.analytics.process.utils.TaskQueueConstants;
 import it.gov.pagopa.analytics.process.utils.TemporalTestUtils;
-import it.gov.pagopa.analytics.process.wf.assessments.wf.AnalyticsDataProcessWF;
-import it.gov.pagopa.analytics.process.wf.assessments.wf.AnalyticsDataProcessWFImpl;
+import it.gov.pagopa.analytics.process.wf.analyticsdata.wf.AnalyticsDataProcessWF;
+import it.gov.pagopa.analytics.process.wf.analyticsdata.wf.AnalyticsDataProcessWFImpl;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;

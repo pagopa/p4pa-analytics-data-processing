@@ -1,4 +1,4 @@
-package it.gov.pagopa.analytics.process.wf.assessments.activity;
+package it.gov.pagopa.analytics.process.wf.analyticsdata.activity;
 
 import io.temporal.activity.ActivityInterface;
 import io.temporal.activity.ActivityMethod;

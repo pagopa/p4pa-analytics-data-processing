@@ -1,5 +1,6 @@
-package it.gov.pagopa.analytics.process.wf.assessments.activity;
+package it.gov.pagopa.analytics.process.wf.analyticsdata.activity;
 
+import it.gov.pagopa.analytics.process.exception.NotRetryableActivityException;
 import it.gov.pagopa.analytics.process.service.CommandExecutor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -37,5 +38,21 @@ class AnalyticsDataProcessingActivityTest {
     assertDoesNotThrow(() -> {
       activity.executeAnalyticsDataProcessingActivity();
     });
+  }
+
+  @Test
+  void givenNonZeroExitStatusWhenExecuteAnalyticsDataProcessingActivityThenThrowNotRetryableActivityException() {
+    // Given
+    final int mockExitStatus = 1;
+    when(commandExecutor.executeCommandActivity(any(String[].class)))
+      .thenReturn(mockExitStatus);
+
+    // When & Then
+    NotRetryableActivityException exception = assertThrows(
+      NotRetryableActivityException.class,
+      () -> activity.executeAnalyticsDataProcessingActivity()
+    );
+
+    assertEquals("Command failed with exitStatus: 1", exception.getMessage());
   }
 }

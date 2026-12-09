@@ -1,12 +1,12 @@
-package it.gov.pagopa.analytics.process.wf.assessments;
+package it.gov.pagopa.analytics.process.wf.analyticsdata;
 
 import io.temporal.client.schedules.ScheduleHandle;
 import it.gov.pagopa.analytics.process.enums.ScheduleEnum;
 import it.gov.pagopa.analytics.process.service.temporal.WorkflowScheduleService;
 import it.gov.pagopa.analytics.process.utils.TaskQueueConstants;
 import it.gov.pagopa.analytics.process.utils.TemporalTestUtils;
-import it.gov.pagopa.analytics.process.wf.assessments.wf.AnalyticsDataProcessWF;
-import it.gov.pagopa.analytics.process.wf.assessments.wf.AnalyticsDataProcessWFImpl;
+import it.gov.pagopa.analytics.process.wf.analyticsdata.wf.AnalyticsDataProcessWF;
+import it.gov.pagopa.analytics.process.wf.analyticsdata.wf.AnalyticsDataProcessWFImpl;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;

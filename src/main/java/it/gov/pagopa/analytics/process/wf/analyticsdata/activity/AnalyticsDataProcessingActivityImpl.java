@@ -1,10 +1,13 @@
-package it.gov.pagopa.analytics.process.wf.assessments.activity;
+package it.gov.pagopa.analytics.process.wf.analyticsdata.activity;
 
 import io.temporal.spring.boot.ActivityImpl;
+import it.gov.pagopa.analytics.process.exception.NotRetryableActivityException;
 import it.gov.pagopa.analytics.process.service.CommandExecutor;
 import it.gov.pagopa.analytics.process.utils.TaskQueueConstants;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+
+import java.util.Objects;
 
 @Service
 @Slf4j
@@ -21,6 +24,10 @@ public class AnalyticsDataProcessingActivityImpl implements AnalyticsDataProcess
   public String executeAnalyticsDataProcessingActivity() {
     log.info("Executing AnalyticsDataProcessing activity");
     String[] dbtCommand = new String[]{"/app/script/dbt_execute.sh"};
-    return "Command executed with exitStatus:" + commandExecutor.executeCommandActivity(dbtCommand);
+    Integer exitStatus = commandExecutor.executeCommandActivity(dbtCommand);
+    if (!Objects.equals(0, exitStatus)) {
+      throw new NotRetryableActivityException("Command failed with exitStatus: " + exitStatus);
+    }
+    return "Command executed with exitStatus:" + exitStatus;
   }
 }
