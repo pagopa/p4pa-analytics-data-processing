@@ -2,7 +2,7 @@ package it.gov.pagopa.analytics.process.controller.wf;
 
 import io.micrometer.tracing.Tracer;
 import it.gov.pagopa.analytics.process.dto.generated.WorkflowCreatedDTO;
-import it.gov.pagopa.analytics.process.wf.assessments.AnalyticsDataProcessWFClient;
+import it.gov.pagopa.analytics.process.wf.analyticsdata.AnalyticsDataProcessWFClient;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;

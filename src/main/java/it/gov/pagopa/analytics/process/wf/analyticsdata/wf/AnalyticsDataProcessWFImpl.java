@@ -1,11 +1,11 @@
 
-package it.gov.pagopa.analytics.process.wf.assessments.wf;
+package it.gov.pagopa.analytics.process.wf.analyticsdata.wf;
 
 import io.temporal.spring.boot.WorkflowImpl;
 import it.gov.pagopa.analytics.process.config.temporal.TemporalWFImplementationCustomizer;
 import it.gov.pagopa.analytics.process.utils.TaskQueueConstants;
-import it.gov.pagopa.analytics.process.wf.assessments.activity.AnalyticsDataProcessingActivity;
-import it.gov.pagopa.analytics.process.wf.assessments.config.AnalyticsDataProcessWfConfig;
+import it.gov.pagopa.analytics.process.wf.analyticsdata.activity.AnalyticsDataProcessingActivity;
+import it.gov.pagopa.analytics.process.wf.analyticsdata.config.AnalyticsDataProcessWfConfig;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;

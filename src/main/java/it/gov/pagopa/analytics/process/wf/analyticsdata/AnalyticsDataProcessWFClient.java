@@ -1,11 +1,11 @@
-package it.gov.pagopa.analytics.process.wf.assessments;
+package it.gov.pagopa.analytics.process.wf.analyticsdata;
 
 import it.gov.pagopa.analytics.process.dto.generated.WorkflowCreatedDTO;
 import it.gov.pagopa.analytics.process.service.temporal.WorkflowClientService;
 import it.gov.pagopa.analytics.process.service.temporal.WorkflowScheduleServiceImpl;
 import it.gov.pagopa.analytics.process.service.temporal.WorkflowService;
 import it.gov.pagopa.analytics.process.utils.TaskQueueConstants;
-import it.gov.pagopa.analytics.process.wf.assessments.wf.AnalyticsDataProcessWF;
+import it.gov.pagopa.analytics.process.wf.analyticsdata.wf.AnalyticsDataProcessWF;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 

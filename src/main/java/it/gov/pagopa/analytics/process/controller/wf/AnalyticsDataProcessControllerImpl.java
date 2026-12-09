@@ -2,7 +2,7 @@ package it.gov.pagopa.analytics.process.controller.wf;
 
 import it.gov.pagopa.analytics.process.controller.generated.AnalyticsDataProcessApi;
 import it.gov.pagopa.analytics.process.dto.generated.WorkflowCreatedDTO;
-import it.gov.pagopa.analytics.process.wf.assessments.AnalyticsDataProcessWFClient;
+import it.gov.pagopa.analytics.process.wf.analyticsdata.AnalyticsDataProcessWFClient;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
