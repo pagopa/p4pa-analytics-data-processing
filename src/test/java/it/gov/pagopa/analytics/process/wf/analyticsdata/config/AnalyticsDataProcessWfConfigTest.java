@@ -1,4 +1,4 @@
-package it.gov.pagopa.analytics.process.wf.assessments.config;
+package it.gov.pagopa.analytics.process.wf.analyticsdata.config;
 
 import it.gov.pagopa.analytics.process.utils.TemporalTestUtils;
 import org.junit.jupiter.api.Test;

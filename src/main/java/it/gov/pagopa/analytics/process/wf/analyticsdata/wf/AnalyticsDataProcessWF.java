@@ -1,5 +1,5 @@
 
-package it.gov.pagopa.analytics.process.wf.assessments.wf;
+package it.gov.pagopa.analytics.process.wf.analyticsdata.wf;
 
 import io.temporal.workflow.WorkflowInterface;
 import io.temporal.workflow.WorkflowMethod;

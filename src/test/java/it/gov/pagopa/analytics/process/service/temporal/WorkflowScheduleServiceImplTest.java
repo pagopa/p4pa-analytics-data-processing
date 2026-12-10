@@ -64,7 +64,7 @@ class WorkflowScheduleServiceImplTest {
     ScheduleHandle previousHandle = Mockito.mock(ScheduleHandle.class);
 
     Mockito.when(previousHandle.describe())
-        .thenThrow(new ScheduleException(null));
+      .thenThrow(new ScheduleException(null));
     Mockito.when(scheduleClientMock.getHandle(scheduleId.getValue()))
       .thenReturn(previousHandle);
 
@@ -94,8 +94,8 @@ class WorkflowScheduleServiceImplTest {
           scheduleAction.getOptions().getWorkflowId().equals(scheduleId.getValue())
           && schedule.getSpec().equals(expectedScheduleSpec)),
         Mockito.any()
-    ))
-    .thenReturn(expectedHandle);
+      ))
+      .thenReturn(expectedHandle);
 
     return expectedHandle;
   }

@@ -8,7 +8,7 @@ import io.temporal.client.WorkflowClient;
 import io.temporal.internal.client.WorkflowClientHelper;
 import it.gov.pagopa.analytics.process.dto.generated.WorkflowCreatedDTO;
 import it.gov.pagopa.analytics.process.exception.NotRetryableActivityException;
-import it.gov.pagopa.analytics.process.wf.assessments.AnalyticsDataProcessScheduler;
+import it.gov.pagopa.analytics.process.wf.analyticsdata.AnalyticsDataProcessScheduler;
 import it.gov.pagopa.analytics.process.wf.dummy.DummyWFClient;
 import it.gov.pagopa.analytics.process.wf.dummy.activity.DummyActivity;
 import it.gov.pagopa.analytics.process.wf.dummy.service.DummyService;

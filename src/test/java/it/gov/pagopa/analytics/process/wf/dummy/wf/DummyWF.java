@@ -13,4 +13,3 @@ public interface DummyWF {
   @WorkflowMethod
   String process();
 }
-
