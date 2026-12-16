@@ -7,7 +7,7 @@ DBT_WORKSPACE="/tmp/dbt/source"
 CORE_DBT_PROJECT="/app/dbt"
 TARGET_DIR="/tmp/dbt/target"
 LOG_DIR="/tmp/dbt/logs"
-DBT_GIT_EXTERNAL_REPO_REVISION="P4ADEV-5396-add-dim-dbt-raw2stg"
+DBT_GIT_EXTERNAL_REPO_REVISION="add-element-id-into-send-timeline-event-stg"
 
 echo "Initialising dbt workspace in ${DBT_WORKSPACE}..."
 mkdir -p "${DBT_WORKSPACE}"
