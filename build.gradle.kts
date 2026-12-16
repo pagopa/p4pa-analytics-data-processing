@@ -102,6 +102,7 @@ dependencies {
   }
   // Temporal
   implementation("io.temporal:temporal-spring-boot-starter:$temporalVersion") {
+    exclude(group = "org.springframework.boot", module = "spring-boot-dependencies")
     exclude(group = "com.google.protobuf", module = "protobuf-java")
     exclude(group = "com.google.protobuf", module = "protobuf-java-util")
     exclude(group = "io.grpc", module = "grpc-bom")
