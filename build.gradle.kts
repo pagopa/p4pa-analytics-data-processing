@@ -73,7 +73,6 @@ val mapStructVersion = "1.6.3"
 val podamVersion = "8.0.2.RELEASE"
 
 // CVE Security dependencies
-val jackson2DatabindVersion = "2.22.3"
 val snappyJavaVersion = "1.1.10.9"
 
 dependencies {
@@ -115,7 +114,6 @@ dependencies {
   implementation("io.opentelemetry:opentelemetry-opentracing-shim:$otelVersion")
 
   // CVE Security dependencies
-  implementation("com.fasterxml.jackson.core:jackson-databind:$jackson2DatabindVersion")
   implementation("org.xerial.snappy:snappy-java:$snappyJavaVersion")
 
   compileOnly("org.projectlombok:lombok")
