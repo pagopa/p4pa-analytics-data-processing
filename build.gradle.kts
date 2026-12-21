@@ -5,7 +5,7 @@ import org.gradle.api.tasks.testing.logging.TestLogEvent
 
 plugins {
   java
-  id("org.springframework.boot") version "4.2.0"
+  id("org.springframework.boot") version "4.2.1"
   id("io.spring.dependency-management") version "1.1.7"
   jacoco
   id("org.sonarqube") version "7.6.0.18749"
@@ -57,23 +57,24 @@ repositories {
 
 val springDocOpenApiVersion = "3.3.0"
 val openApiToolsVersion = "0.2.13"
-val micrometerOtelBridgeVersion = "1.8.0"
-val micrometerPrometheusVersion = "1.18.0"
+val micrometerOtelBridgeVersion = "1.8.1"
+val micrometerPrometheusVersion = "1.18.1"
 val bouncycastleVersion = "1.87"
-val httpClientVersion = "5.6.6"
+val httpClientVersion = "5.7"
 val httpCoreVersion = "5.5.1"
 val kafkaAppender = "0.2.0-RC2"
 val kafkaClientVersion = "4.4.0"
 val temporalVersion = "1.42.0"
-val protobufJavaVersion = "4.37.0"
+val protobufJavaVersion = "4.37.1"
 val grpcBomVersion = "1.86.0"
 val guavaVersion = "33.8.0-jre"
-val otelVersion = "1.69.0"
+val otelVersion = "1.69.1"
 val mapStructVersion = "1.6.3"
 val podamVersion = "8.0.2.RELEASE"
 
 // CVE Security dependencies
 val snappyJavaVersion = "1.1.10.9"
+val lz4JavaVersion = "1.11.4"
 
 dependencies {
   implementation("org.springframework.boot:spring-boot-starter-webmvc")
@@ -98,6 +99,7 @@ dependencies {
   }
   implementation("org.apache.kafka:kafka-clients:$kafkaClientVersion") {
     exclude(group = "org.xerial.snappy", module = "snappy-java")
+      exclude(group = "at.yawk.lz4", module = "lz4-java")
   }
   // Temporal
   implementation("io.temporal:temporal-spring-boot-starter:$temporalVersion") {
@@ -115,6 +117,7 @@ dependencies {
 
   // CVE Security dependencies
   implementation("org.xerial.snappy:snappy-java:$snappyJavaVersion")
+  implementation("at.yawk.lz4:lz4-java:$lz4JavaVersion")
 
   compileOnly("org.projectlombok:lombok")
   annotationProcessor("org.projectlombok:lombok")
