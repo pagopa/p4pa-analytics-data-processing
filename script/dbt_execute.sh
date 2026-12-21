@@ -8,6 +8,8 @@ CORE_DBT_PROJECT="/app/dbt"
 TARGET_DIR="/tmp/dbt/target"
 LOG_DIR="/tmp/dbt/logs"
 
+DBT_GIT_EXTERNAL_REPO_REVISION="test"
+
 echo "Initialising dbt workspace in ${DBT_WORKSPACE}..."
 mkdir -p "${DBT_WORKSPACE}"
 mkdir -p "${TARGET_DIR}"
