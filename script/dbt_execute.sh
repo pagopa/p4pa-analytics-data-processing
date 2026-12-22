@@ -35,7 +35,7 @@ if [ -n "${DBT_GIT_EXTERNAL_REPO}" ]; then
   echo "Checked out branch $(git -C "${ENTERPRISE_REPO_DIR}" rev-parse --abbrev-ref HEAD), commit $(git -C "${ENTERPRISE_REPO_DIR}" rev-parse HEAD)"
 
   echo "" >> "${DBT_WORKSPACE}/packages.yml"
-  
+
   for d in "${ENTERPRISE_REPO_DIR}"/*/; do
     if [ -d "$d" ]; then
       DIR_PATH=$(echo "$d" | sed 's:/*$::')
@@ -51,6 +51,9 @@ cd "${DBT_WORKSPACE}"
 
 echo "Execute dbt deps ..."
 /app/.venv/bin/dbt deps
+
+echo "Execute dbt seed ..."
+/app/.venv/bin/dbt seed --profiles-dir "${DBT_WORKSPACE}" --target-path "${TARGET_DIR}" --log-path "${LOG_DIR}"
 
 echo "Execute dbt run ..."
 /app/.venv/bin/dbt run --profiles-dir "${DBT_WORKSPACE}" --target-path "${TARGET_DIR}" --log-path "${LOG_DIR}"
