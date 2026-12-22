@@ -13,8 +13,8 @@ ARG IMAGE="public.ecr.aws/docker/library/eclipse-temurin"
 #Update both `IMAGE_VERSION` and `IMAGE_SHA` when updating the base image.
 # It could be possible to return to Alpine once resolved: https://github.com/dbt-labs/dbt/issues/15607
 ARG IMAGE_VERSION="21-jdk-noble"
-ARG IMAGE_SHA="114cabb73033ca4ce7ceec3deb62396bc1b716282bae051ed3c1d82e38fcab2d"
-ARG APPINSIGHTS_VERSION="3.7.10"
+ARG IMAGE_SHA="94b1944cddd1829ecf6adec6f7b0dd9eb8727320d91309cf053ee9429baf5630"
+ARG APPINSIGHTS_VERSION="3.7.11"
 
 # 🌍 Timezone Configuration
 ARG TZ="Europe/Rome"
